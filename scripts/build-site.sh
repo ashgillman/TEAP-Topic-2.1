@@ -35,6 +35,8 @@ cp -R "$project_root/summaries" "$project_root/interactive-network" \
 )
 
 cp "$source_root/study.html" "$source_root/resources.html" "$site_root/"
+cp "$project_root/index.html" "$site_root/"
+cp -R "$project_root/assets" "$site_root/assets"
 cp -R "$source_root/summaries" "$site_root/summaries"
 cp -R "$source_root/interactive-network" "$site_root/interactive-network"
 cp -R "$source_root/concept-explorer" "$site_root/concept-explorer"
@@ -51,27 +53,5 @@ cp "$source_root/figures/"*.svg "$site_root/figures/"
 while IFS= read -r -d '' html_file; do
   perl -0pi -e 's{<a\b[^>]*href="(?:\.\./)?sources/[^\"]*"[^>]*>(.*?)</a>}{$1}gs; s{<a\b[^>]*href="file:///Users/[^\"]*"[^>]*>(.*?)</a>}{$1}gs' "$html_file"
 done < <(find "$site_root" -type f -name '*.html' -print0)
-
-cat > "$site_root/index.html" <<'EOF'
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TEAP Topic 2.1</title>
-  </head>
-  <body>
-    <main>
-      <h1>TEAP Topic 2.1</h1>
-      <ul>
-        <li><a href="study.html">Study guide</a></li>
-        <li><a href="resources.html">RSPP resources</a></li>
-        <li><a href="interactive-network/">Interactive document network</a></li>
-        <li><a href="concept-explorer/">Concept explorer</a></li>
-      </ul>
-    </main>
-  </body>
-</html>
-EOF
 
 printf 'Built Pages site: %s\n' "$site_root"
